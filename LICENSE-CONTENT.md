@@ -8,4 +8,4 @@ Essa licença permite compartilhar e adaptar o material autoral, desde que seja 
 
 A licença CC BY-NC-SA 4.0 não se aplica às questões, aos gabaritos, aos textos, às fotografias, às ilustrações, à logo ou a outros materiais pertencentes ao INEP ou a terceiros. Esses materiais permanecem sujeitos aos direitos, termos de uso e créditos indicados em suas fontes originais.
 
-O código-fonte da aplicação é protegido separadamente por Copyright © 2026 JP Silveira — Todos os direitos reservados, conforme o arquivo `LICENSE`.
+O código-fonte da aplicação é licenciado separadamente sob a Licença MIT, conforme o arquivo `LICENSE`.

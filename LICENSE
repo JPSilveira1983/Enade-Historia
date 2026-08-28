@@ -1,20 +1,15 @@
-Copyright © 2026 JP Silveira
-Todos os direitos reservados.
+Licenciamento
 
-O código-fonte e a estrutura de software deste projeto são propriedade
-intelectual de JP Silveira.
+Esta aplicação web educacional adota uma abordagem de licenciamento dividido entre código-fonte e conteúdo autoral.
 
-Não é permitida, sem autorização prévia e expressa do titular, a cópia,
-modificação, adaptação, redistribuição, sublicença, venda, incorporação em
-outros produtos ou exploração comercial total ou parcial do código-fonte.
+Código-fonte: licenciado sob a Licença MIT, permitindo uso, cópia, modificação e distribuição, desde que mantidos o aviso de copyright e esta permissão em todas as cópias ou partes substanciais do software. O software é fornecido "como está", sem garantias de qualquer tipo.
 
-O acesso público ao repositório destina-se à consulta, transparência e uso da
-aplicação publicada. A disponibilidade dos arquivos não implica concessão de
-licença para reutilização além do que for expressamente autorizado por escrito.
+Copyright © 2026 JP Silveira.
 
-Materiais pertencentes ao INEP e a terceiros — incluindo questões, gabaritos,
-textos, imagens, referências e logo — não são reivindicados como propriedade
-do titular deste código e permanecem sujeitos aos direitos de suas respectivas
-fontes.
+Conteúdo original: a interface, a documentação, a categorização das questões e os textos explicativos elaborados por JP Silveira são licenciados sob Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
 
-Para solicitar autorização, contate: joao.paulo@ueg.br
+Materiais de terceiros: as questões, gabaritos, textos e imagens do ENADE, disponibilizados pelo Inep, mantêm sua atribuição original e permanecem fora do escopo desta licença, sujeitos aos direitos e termos de uso de suas respectivas fontes.
+
+Acesso: a aplicação é gratuita, de finalidade educacional e sem qualquer propósito comercial, sem necessidade de cadastro.
+
+Contato: joao.paulo@ueg.br
