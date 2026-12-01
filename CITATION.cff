@@ -21,7 +21,6 @@ repository-code: "https://github.com/jpsilveira1983/Enade-Historia"
 url: "https://jpsilveira1983.github.io/Enade-Historia/"
 license: MIT
 version: "1.0.0"
-# Ajuste para a data do release no GitHub:
 date-released: "2026-12-01"
 keywords:
   - ENADE
