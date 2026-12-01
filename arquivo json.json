@@ -1,0 +1,30 @@
+{
+  "title": "ENADE História: simulador de questões do ENADE de História",
+  "upload_type": "software",
+  "description": "<p>Aplicação web estática, de finalidade educacional e não comercial, que reúne questões do ENADE de História de diferentes edições, classificadas por recortes temporais e preservando o conteúdo original das provas do Inep. Destina-se ao uso em sala de aula e ao treinamento de discentes dos cursos de História, com filtros de seleção e estatísticas de desempenho armazenadas localmente no navegador, sem necessidade de cadastro. Funciona em computador e celular.</p><p>Acesso: <a href=\"https://jpsilveira1983.github.io/Enade-Historia/\">https://jpsilveira1983.github.io/Enade-Historia/</a></p>",
+  "creators": [
+    {
+      "name": "Silveira, João Paulo de Paula",
+      "affiliation": "Universidade Estadual de Goiás (UEG)"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "por",
+  "keywords": [
+    "ENADE",
+    "ensino de História",
+    "formação de professores",
+    "avaliação da educação superior",
+    "recurso educacional",
+    "aplicação web"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jpsilveira1983.github.io/Enade-Historia/",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Código-fonte sob licença MIT; conteúdo autoral sob CC BY-NC-SA 4.0. As questões, gabaritos, textos e imagens são de autoria do Inep, mantêm a atribuição à fonte oficial e não estão abrangidos pelas licenças acima. Desenvolvido com assistência de inteligência artificial (Claude)."
+}

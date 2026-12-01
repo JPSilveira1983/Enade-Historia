@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software, por favor cite-o conforme os metadados abaixo."
+type: software
+title: "ENADE História: simulador de questões do ENADE de História"
+abstract: >-
+  Aplicação web estática, de finalidade educacional e não comercial, que reúne
+  questões do ENADE de História de diferentes edições, classificadas por
+  recortes temporais e preservando o conteúdo original das provas do Inep.
+  Destina-se ao uso em sala de aula e ao treinamento de discentes dos cursos
+  de História, com filtros de seleção e estatísticas de desempenho armazenadas
+  localmente no navegador, sem necessidade de cadastro. Funciona em computador
+  e celular.
+authors:
+  - family-names: "Silveira"
+    given-names: "João Paulo de Paula"
+    affiliation: "Universidade Estadual de Goiás (UEG)"
+    email: "joao.paulo@ueg.br"
+    # Descomente a linha abaixo e substitua pelo seu ORCID:
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/jpsilveira1983/Enade-Historia"
+url: "https://jpsilveira1983.github.io/Enade-Historia/"
+license: MIT
+version: "1.0.0"
+# Ajuste para a data do release no GitHub:
+date-released: "2026-12-01"
+keywords:
+  - ENADE
+  - ensino de História
+  - formação de professores
+  - avaliação da educação superior
+  - recurso educacional
+  - aplicação web
+# Depois que o Zenodo gerar o DOI, descomente e preencha com o concept DOI:
+# doi: "10.5281/zenodo.0000000"
