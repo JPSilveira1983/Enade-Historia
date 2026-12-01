@@ -15,7 +15,8 @@ authors:
     given-names: "João Paulo de Paula"
     affiliation: "Universidade Estadual de Goiás (UEG)"
     email: "joao.paulo@ueg.br"
-    # orcid: "https://orcid.org/0000-0003-0158-1735"
+    orcid: "https://orcid.org/0000-0003-0158-1735"
+    lattes: "https://busca-cv-lattes.cnpq.br/curriculo/5475013709683806"
 repository-code: "https://github.com/jpsilveira1983/Enade-Historia"
 url: "https://jpsilveira1983.github.io/Enade-Historia/"
 license: MIT
@@ -29,4 +30,4 @@ keywords:
   - avaliação da educação superior
   - recurso educacional
   - aplicação web
-# doi: "10.5281/zenodo.24731442"
+doi: "10.5281/zenodo.24731442"
