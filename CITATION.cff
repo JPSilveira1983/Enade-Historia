@@ -15,8 +15,7 @@ authors:
     given-names: "João Paulo de Paula"
     affiliation: "Universidade Estadual de Goiás (UEG)"
     email: "joao.paulo@ueg.br"
-    # Descomente a linha abaixo e substitua pelo seu ORCID:
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    # orcid: "https://orcid.org/0000-0003-0158-1735"
 repository-code: "https://github.com/jpsilveira1983/Enade-Historia"
 url: "https://jpsilveira1983.github.io/Enade-Historia/"
 license: MIT
