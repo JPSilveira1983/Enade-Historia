@@ -72,4 +72,5 @@ Nenhum dado é enviado pela aplicação. O histórico pode ser apagado em **Esta
 
 - código-fonte: [Copyright © 2026 JP Silveira — Todos os direitos reservados](LICENSE);
 - interface, documentação e conteúdo autoral original: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md);
-- questões, gabaritos, textos, imagens e logo de terceiros: permanecem sob os direitos e créditos de suas fontes originais.
+- questões, gabaritos, textos, imagens e logo de terceiros: permanecem sob os direitos e créditos de suas fontes originais;
+- citação no Zenodo: Silveira, J. P. de P. (2026). ENADE História: simulador de questões do ENADE de História (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24731443. 
