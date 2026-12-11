@@ -4,17 +4,33 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Simulador ENADE de História com questões, filtros e estatísticas locais.">
   <title>ENADE História</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-11">
+  <link rel="stylesheet" href="style.css?v=visual-20261211">
+  <link rel="stylesheet" href="abertura.css">
+  <link rel="stylesheet" href="simulado-visual.css?v=visual-20261211">
 </head>
 <body>
+  <div class="opening" id="opening" hidden>
+    <div class="opening-inner">
+      <h1 id="opening-title" class="opening-title"><span>ENADE</span><em>História</em></h1>
+      <p class="opening-caption">Simulado para a Licenciatura em História</p>
+      <div class="opening-actions">
+        <p class="opening-status" id="opening-status" role="status">Carregando banco de questões…</p>
+        <button type="button" id="opening-continue" hidden>Entrar no simulado</button>
+      </div>
+    </div>
+    <div class="opening-signature">
+      <img src="assets/assinatura-historia.png" width="846" height="187" fetchpriority="high" alt="História UEG, PPGHIS e Universidade Estadual de Goiás">
+    </div>
+  </div>
+  <div id="site-shell">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="topbar">
-    <a class="brand brand-logo-wrap" href="#inicio" aria-label="Curso de História — início"><img class="brand-logo" src="logo-historia-transparente.png" alt="Curso de História"></a>
     <nav aria-label="Principal"><button data-view="inicio">Início</button><button data-view="estatisticas">Estatísticas</button></nav>
-    <button id="themeToggle" class="icon-button" aria-label="Alternar tema">◐</button>
   </header>
   <main id="conteudo" tabindex="-1"><div id="app" aria-live="polite"><p class="loading">Carregando banco de questões…</p></div></main>
   <footer><p>© 2026 JP Silveira. Aplicação web estática desenvolvida com a assistência do Claude a partir das questões do ENADE disponibilizadas na página do <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">INEP</a>. Contato: <a href="mailto:joao.paulo@ueg.br">joao.paulo@ueg.br</a></p><p>Aplicação web com finalidade educacional e sem qualquer propósito comercial. Nenhum cadastro é necessário para usar a aplicação; preferências e estatísticas ficam armazenadas apenas no navegador do usuário.</p><p>As questões, gabaritos, textos e imagens vinculados ao Inep mantêm sua atribuição e referência à fonte oficial e não são reivindicados como autoria própria.</p><p>Código-fonte sob Licença MIT; conteúdo autoral sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Termos completos no <a href="LICENSE">LICENSE</a>.</p></footer>
-  <script type="module" src="app.js?v=2026-12-11"></script>
+  </div>
+  <script type="module" src="app.js?v=visual-20261211"></script>
+  <script src="abertura.js"></script>
 </body>
 </html>

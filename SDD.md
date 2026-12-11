@@ -24,7 +24,7 @@ A aplicação não exige cadastro ou login, não possui finalidade comercial e n
 - permitir manutenção futura sem reconstruir todo o sistema;
 - registrar o progresso localmente, sem autenticação ou infraestrutura de servidor;
 - manter identidade visual adequada ao Curso de História;
-- oferecer acessibilidade básica e suporte aos modos claro e escuro.
+- oferecer acessibilidade básica e suporte a diferentes tamanhos de tela.
 
 ## 3. Escopo funcional
 
@@ -32,9 +32,7 @@ A aplicação não exige cadastro ou login, não possui finalidade comercial e n
 
 A página inicial apresenta:
 
-- logo do Curso de História no canto superior esquerdo;
 - navegação para início e estatísticas;
-- alternância entre tema claro e escuro;
 - apresentação da plataforma e quantidade total de questões;
 - filtros por palavra-chave, ano e categoria;
 - atalhos para favoritas e questões marcadas para revisão;
@@ -187,7 +185,6 @@ O sistema utiliza `localStorage` com as seguintes chaves:
 | `enade.sessions.v2` | Até 50 sessões recentes. |
 | `enade.favorites.v2` | Identificadores das questões favoritas. |
 | `enade.review.v2` | Identificadores das questões marcadas para revisão. |
-| `enade.theme` | Preferência pelo tema claro ou escuro. |
 
 Os dados permanecem somente no navegador utilizado. A limpeza dos dados do site pelo navegador também remove essas informações.
 
@@ -201,8 +198,7 @@ Os dados permanecem somente no navegador utilizado. A limpeza dos dados do site 
 - hierarquia tipográfica clara;
 - botão principal visualmente destacado;
 - feedback de resposta por cor e símbolo;
-- adaptação automática ao tema escuro;
-- logo transparente, sem a linha institucional inferior.
+- assinatura institucional com fundo transparente na abertura e no painel inicial.
 
 ### 7.2 Responsividade
 
@@ -225,7 +221,7 @@ Recursos implementados:
 - navegação principal identificada;
 - estados de resposta comunicados por cor e símbolo;
 - respeito à preferência de redução de movimento;
-- contraste adaptado nos temas claro e escuro.
+- contraste entre textos, fundos e indicadores de resposta.
 
 Recomenda-se, antes de uma publicação institucional, uma auditoria complementar com teclado, leitor de tela e verificador de contraste WCAG.
 
@@ -295,9 +291,9 @@ Fluxos de tela e comportamento ficam em `app.js`. Regras de filtro ficam em `qui
 - somente as dez categorias definidas são apresentadas;
 - uma resposta selecionada fica bloqueada;
 - a correta recebe `✓` verde e a incorreta selecionada recebe `×` vermelho;
-- favoritos, revisão, tema visual e estatísticas persistem após recarregar a página;
+- favoritos, revisão e estatísticas persistem após recarregar a página;
 - imagens e referências são exibidas sem recorte;
-- a logo não apresenta fundo branco nem a linha institucional inferior;
+- a assinatura institucional é exibida sobre o fundo escuro da abertura e do painel inicial;
 - a interface funciona em telas móveis e de computador;
 - o rodapé apresenta créditos, finalidade educacional, contato e link oficial do INEP.
 

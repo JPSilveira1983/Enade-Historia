@@ -22,7 +22,7 @@ Também é possível publicar a pasta diretamente no GitHub Pages, Netlify, Verc
 - simulados com correção imediata por símbolos e resultado ao final;
 - favoritos e lista “revisar depois”;
 - progresso, histórico e desempenho por categoria;
-- modo claro/escuro e layout responsivo;
+- layout responsivo;
 - banco JSON atualizável administrativamente;
 - dados pessoais armazenados apenas no navegador (`localStorage`).
 
