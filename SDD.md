@@ -1,16 +1,18 @@
 # Software Design Document — ENADE História
 
 **Versão:** 2.0  
-**Data:** 4 de agosto de 2026  
+**Data:** 11 de dezembro de 2026\
 **Responsável:** JP Silveira  
 **Contato:** joao.paulo@ueg.br  
 **Status:** versão funcional para publicação como site estático
 
 ## 1. Visão geral
 
-O ENADE História é uma aplicação web estática voltada à preparação educacional por meio de questões de História disponibilizadas pelo INEP. O sistema organiza questões de 2024 e 2025, permite montar sessões personalizadas, fornece correção imediata, registra estatísticas no navegador e oferece recursos de favoritos e revisão.
+O ENADE História é uma aplicação web estática voltada à preparação educacional por meio de questões de História disponibilizadas pelo INEP. O sistema organiza questões de 2024, 2025 e 2026, permite montar sessões personalizadas, fornece correção imediata, registra estatísticas no navegador e oferece recursos de favoritos e revisão.
 
-O banco preserva 185 registros. Duas questões anuladas no gabarito oficial permanecem documentadas no JSON, mas são excluídas do sorteio das sessões.
+O banco contém 345 registros. Duas questões anuladas no gabarito oficial permanecem documentadas no JSON, mas são excluídas do sorteio das sessões.
+
+Para as questões de 2026, o campo `trechosOriginais` referencia os recortes do caderno e o texto extraído. O campo `gabaritoPreliminar` sinaliza a situação do gabarito. A correção assinala a alternativa correta e a incorreta escolhida, sem comentários.
 
 A aplicação não exige cadastro ou login, não possui finalidade comercial e não envia dados pessoais a servidores externos. Seu conteúdo pode ser publicado gratuitamente em serviços de hospedagem estática, como GitHub Pages.
 
@@ -58,17 +60,17 @@ A classificação é armazenada no campo `categoria` de cada registro do banco J
 
 | Categoria | Registros |
 |---|---:|
-| Formação docente | 93 |
-| História do Brasil | 27 |
-| História Contemporânea | 12 |
-| Teoria, metodologia e ensino de História | 12 |
-| História da África | 10 |
-| História da América | 8 |
-| História Antiga | 7 |
-| História da Ásia | 7 |
-| História Moderna | 5 |
-| História Medieval | 4 |
-| **Total** | **185** |
+| Formação docente | 153 |
+| História do Brasil | 65 |
+| História Contemporânea | 21 |
+| Teoria, metodologia e ensino de História | 26 |
+| História da África | 15 |
+| História da América | 20 |
+| História Antiga | 14 |
+| História da Ásia | 13 |
+| História Moderna | 10 |
+| História Medieval | 8 |
+| **Total** | **345** |
 
 ### 3.3 Sessão de questões
 
@@ -170,8 +172,8 @@ O campo `correta` utiliza índice iniciado em zero: `0` representa a alternativa
 
 ### 5.1 Banco atual
 
-- total de questões: 185;
-- anos: 2024 e 2025;
+- total de questões: 345;
+- anos: 2024, 2025 e 2026;
 - questões com imagens: 37;
 - referências de imagens ausentes: 0;
 - caracteres corrompidos de substituição: 0.
@@ -276,7 +278,7 @@ Fluxos de tela e comportamento ficam em `app.js`. Regras de filtro ficam em `qui
 
 ## 13. Evoluções recomendadas
 
-1. revisar pedagogicamente a classificação das 185 questões;
+1. revisar pedagogicamente a classificação das questões;
 2. adicionar testes automatizados para filtros, respostas e estatísticas;
 3. criar validação administrativa do esquema JSON;
 4. revisar acessibilidade segundo WCAG 2.2;
@@ -288,7 +290,7 @@ Fluxos de tela e comportamento ficam em `app.js`. Regras de filtro ficam em `qui
 ## 14. Critérios de aceitação da versão atual
 
 - o site carrega como aplicação estática por HTTP;
-- as 185 questões são carregadas sem caracteres corrompidos;
+- as 345 questões são carregadas sem caracteres corrompidos;
 - os filtros retornam resultados coerentes;
 - somente as dez categorias definidas são apresentadas;
 - uma resposta selecionada fica bloqueada;

@@ -17,14 +17,20 @@ Também é possível publicar a pasta diretamente no GitHub Pages, Netlify, Verc
 
 ## Recursos
 
-- 185 questões preservadas da versão anterior (2024 e 2025), das quais duas anuladas no gabarito oficial ficam fora do sorteio;
+- 345 registros de 2024, 2025 e 2026, dos quais dois anulados no gabarito oficial ficam fora do sorteio;
 - filtros por ano, categoria e palavra-chave;
-- simulados com correção e resultado ao final;
+- simulados com correção imediata por símbolos e resultado ao final;
 - favoritos e lista “revisar depois”;
 - progresso, histórico e desempenho por categoria;
 - modo claro/escuro e layout responsivo;
 - banco JSON atualizável administrativamente;
 - dados pessoais armazenados apenas no navegador (`localStorage`).
+
+## Edição de 2026
+
+As 160 questões objetivas incluem 80 da aplicação regular, numeradas pelo Tipo 1, e 80 da segunda aplicação (Tipo 5). Os enunciados e os materiais de apoio são exibidos em recortes dos cadernos originais. A correção usa os gabaritos preliminares e indica a alternativa correta e a incorreta escolhida, sem comentários.
+
+[Cadernos e gabaritos de 2026 no INEP](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/prova-nacional-docente/provas-e-gabaritos/2026)
 
 ## Atualizar o banco de questões
 
@@ -54,7 +60,7 @@ As categorias aceitas são: `Formação docente`, `História Antiga`, `História
 
 ## Estrutura
 
-Todos os arquivos ficam na mesma pasta (estrutura plana, sem subpastas), o que facilita o upload direto pelo navegador do GitHub:
+Os arquivos principais ficam na raiz do repositório:
 
 - `index.html`: documento principal;
 - `style.css`: identidade visual e responsividade;
@@ -62,6 +68,7 @@ Todos os arquivos ficam na mesma pasta (estrutura plana, sem subpastas), o que f
 - `quiz.js`: normalização, filtros e sorteio;
 - `stats.js`: favoritos, revisão e estatísticas locais;
 - `questoes.json`: banco importável;
+- `assets/provas-2026/`: recortes dos cadernos de 2026;
 - demais arquivos `.jpg`/`.png`: imagens usadas pelas questões e logo.
 
 ## Privacidade e limpeza
