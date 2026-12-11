@@ -8,7 +8,6 @@
 
 .opening {
   --opening-paper: #fff6e7;
-  --opening-coral: #ffac91;
   position: fixed;
   inset: 0;
   z-index: 30;
@@ -79,25 +78,6 @@
   margin: 0;
   color: #e9d2c0;
   font-size: .875rem;
-}
-
-.opening-actions button {
-  min-height: 48px;
-  padding: .7rem 1.35rem;
-  border: 1px solid var(--opening-coral);
-  border-radius: 8px;
-  background: var(--opening-coral);
-  color: #202225;
-  font-weight: 750;
-}
-
-.opening-actions button:hover {
-  background: #ffd0bc;
-}
-
-.opening-actions button:focus-visible {
-  outline: 2px solid var(--opening-paper);
-  outline-offset: 5px;
 }
 
 .opening-signature {
