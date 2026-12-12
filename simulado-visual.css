@@ -643,3 +643,13 @@ input:focus-visible {
   outline-offset: 2px;
 }
 .quiz-top button:focus-visible { outline-color: #fff6e7; }
+
+/* Telas estreitas: alinhamento à esquerda evita espaços largos entre palavras */
+@media (max-width: 600px) {
+  .question-statement-text,
+  .question-card h1,
+  .explanation {
+    text-align: left;
+    text-justify: auto;
+  }
+}
