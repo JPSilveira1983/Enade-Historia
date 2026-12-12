@@ -580,3 +580,66 @@
   .question-metadata { gap: 4px 12px; margin-bottom: 15px; }
   .question-metadata li + li::before { inset-inline-start: -8px; }
 }
+
+/* ==========================================================
+   Padronização de cores (dez/2026)
+   Salmão = ação principal · Verde-petróleo = estrutura e identidade
+   Verde claro / vermelho = apenas acerto e erro
+   ========================================================== */
+:root {
+  --petrol: #1f3d38;        /* derivado do cabeçalho (#182f2d / #28473e) */
+  --petrol-soft: #e6ede9;
+  --green: var(--petrol);   /* substitui o azul-marinho herdado de style.css */
+  --green-2: var(--petrol-soft);
+}
+
+/* Ações principais: todas em salmão */
+.primary,
+.home-panel #start.primary {
+  background: var(--enade-coral) !important;
+  border-color: #da8e77 !important;
+  color: #202225 !important;
+}
+.primary:not(:disabled):hover { background: #ffd0bc !important; }
+
+/* Ações secundárias: contorno e texto em verde-petróleo */
+.quiz-nav #prev,
+.zoom-trigger,
+.session-result-actions button:not(.notebook-primary),
+.mistake-review .quiz-nav button:not(.notebook-primary) {
+  border: 1px solid color-mix(in srgb, var(--petrol) 40%, var(--line));
+  background: var(--surface);
+  color: var(--petrol);
+}
+.quiz-nav #prev:not(:disabled):hover,
+.zoom-trigger:hover,
+.session-result-actions button:not(.notebook-primary):hover,
+.mistake-review .quiz-nav button:not(.notebook-primary):not(:disabled):hover {
+  background: var(--petrol-soft);
+}
+
+/* Passar o mouse/selecionar não se confunde com "acertei" */
+.answer:hover,
+.answer.selected {
+  border-color: var(--petrol);
+  background: var(--surface-2);
+}
+
+/* Acerto e erro mantêm cores próprias em todas as telas */
+.answer.correct {
+  border-color: #92b39a;
+  background: #e9f3e9;
+}
+.answer.wrong {
+  border-color: #d3aaa0;
+  background: #fbefeb;
+}
+
+/* Foco do teclado visível e coerente */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 2px;
+}
+.quiz-top button:focus-visible { outline-color: #fff6e7; }
