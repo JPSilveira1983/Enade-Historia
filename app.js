@@ -37,7 +37,27 @@ function reflowLegacyStatement(question) {
   return paragraphs.join('\n');
 }
 
+function renderTranscribedBlock(block) {
+  if (block.tipo === 'imagem') {
+    return `<figure class="question-fragment"><img src="${esc(asset(block.arquivo))}" width="${block.largura}" height="${block.altura}" alt="Material gráfico da questão"></figure>`;
+  }
+  if (block.tipo === 'tabela') {
+    return `<div class="question-table-wrap" role="region" aria-label="Tabela de apoio à questão" tabindex="0"><table class="question-source-table">
+      <caption>${esc(block.titulo)}</caption>
+      <thead><tr><th rowspan="2" scope="col">Categorias de resposta</th>${block.periodos.map(period => `<th colspan="2" scope="colgroup">${esc(period)}</th>`).join('')}</tr>
+      <tr>${block.periodos.map(() => '<th scope="col">Quantidade</th><th scope="col">Percentual</th>').join('')}</tr></thead>
+      <tbody>${block.linhas.map(([label, ...values]) => `<tr><th scope="row">${esc(label)}</th>${values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+  const classes = {titulo:'question-block-title', referencia:'question-block-reference', verso:'question-block-verse', texto:'question-statement-text'};
+  return `<p class="${classes[block.tipo] || classes.texto}">${esc(block.texto)}</p>`;
+}
+
 function renderStatement(q){
+  if (q.enunciadoEmBlocos?.length) {
+    const showZoom = q.enunciadoEmBlocos.some(block => block.tipo === 'imagem');
+    return `<div class="question-transcribed">${q.enunciadoEmBlocos.map(renderTranscribedBlock).join('')}${showZoom ? renderZoomButton() : ''}</div>`;
+  }
   if(q.trechosOriginais?.length){
     return `<div class="official-excerpts" role="group" aria-label="Enunciado original do INEP">${q.trechosOriginais.map(t=>
       `<figure class="question-fragment"><img src="${esc(asset(t.arquivo))}" width="${t.largura}" height="${t.altura}" alt=""><p class="question-transcript">${esc(t.texto)}</p></figure>`
@@ -137,7 +157,7 @@ function renderQuestionCard(q, picked, readOnly = false) {
           const selected = index === picked;
           const correct = answered && index === q.correta;
           const wrong = selected && !correct;
-          const content = q.trechosOriginais ? esc(alternative) : lines(alternative);
+          const content = q.enunciadoEmBlocos || q.trechosOriginais ? esc(alternative) : lines(alternative);
           const tag = readOnly ? 'div' : 'label';
           const input = readOnly ? '' : `<input type="radio" name="answer" value="${index}" ${selected ? 'checked' : ''} ${answered ? 'disabled' : ''}>`;
           const feedback = correct ? 'Alternativa correta' : wrong ? 'Sua resposta — incorreta' : '';
@@ -290,4 +310,23 @@ function renderMistake(result, index) {
   focusScreen('#mistake-title');
 }
 function renderStats(){const sessions=getSessions(),sum=summary(sessions);app.innerHTML=`<section class="stats"><div class="section-title"><div><span class="eyebrow">Seu desempenho</span><h1>Estatísticas locais</h1></div><button id="clear" class="danger" ${sessions.length?'':'disabled'}>Limpar histórico</button></div><div class="metrics"><div><span>Sessões</span><strong>${sum.sessions}</strong></div><div><span>Questões respondidas</span><strong>${sum.answered}</strong></div><div><span>Taxa de acerto</span><strong>${sum.rate}%</strong></div><div><span>Favoritas · revisão</span><strong>${state.favorites.size} · ${state.review.size}</strong></div></div><section class="panel"><h2>Desempenho por categoria</h2>${Object.keys(sum.byCategory).length?`<div class="theme-bars">${Object.entries(sum.byCategory).sort((a,b)=>b[1].total-a[1].total).map(([k,v])=>{const p=Math.round(v.acertos/v.total*100);return `<div><p><span>${esc(k)}</span><b>${p}% · ${v.total} respostas</b></p><div class="progress"><i style="width:${p}%"></i></div></div>`}).join('')}</div>`:'<div class="empty"><strong>Ainda não há resultados.</strong><p>Conclua uma sessão para acompanhar sua evolução.</p><button id="goHome" class="primary">Começar agora</button></div>'}</section><section class="panel"><h2>Histórico recente</h2>${sessions.length?`<div class="history">${sessions.slice(0,10).map(s=>`<div><span>${new Date(s.data).toLocaleDateString('pt-BR')}</span><b>${s.acertos}/${s.respondidas} acertos</b><small>${esc(s.modo)} · ${Math.floor(s.duracao/60)}min</small></div>`).join('')}</div>`:'<p class="muted">Nenhuma sessão registrada.</p>'}</section></section>`;document.querySelector('#goHome')?.addEventListener('click',renderHome);document.querySelector('#clear').onclick=()=>{if(confirm('Apagar todo o histórico de sessões?')){clearStats();renderStats()}};}
-try{const response=await fetch('./questoes.json?v=2026-12-11');if(!response.ok)throw new Error('Falha ao carregar o banco');state.all=normalizeDatabase(await response.json());renderHome();document.dispatchEvent(new Event('enade:ready'))}catch(err){app.innerHTML=`<section class="panel error-screen"><h1>Não foi possível abrir o banco de questões</h1><p>${esc(err.message)}. Inicie um servidor local conforme o README; navegadores bloqueiam JSON ao abrir o arquivo diretamente.</p></section>`;document.dispatchEvent(new Event('enade:load-error'));}
+async function loadQuestionData() {
+  const bankResponse = await fetch('./questoes.json?v=2026-12-11');
+  if (!bankResponse.ok) throw new Error('Falha ao carregar o banco');
+  const bank = await bankResponse.json();
+  const segments = await Promise.all(["assets/figuras-2026/enunciados-1.json","assets/figuras-2026/enunciados-2.json","assets/figuras-2026/enunciados-3.json","assets/figuras-2026/enunciados-4.json"].map(async path => {
+    const response = await fetch('./' + path + '?v=texto-2026-1');
+    if (!response.ok) throw new Error('Falha ao carregar os enunciados de 2026');
+    return response.json();
+  }));
+  const transcriptions = Object.assign({}, ...segments);
+  for (const question of bank.questoes) {
+    if (question.year !== 2026) continue;
+    const blocks = transcriptions[question.id];
+    if (!Array.isArray(blocks) || !blocks.length) throw new Error('Transcrição de 2026 incompleta');
+    question.enunciadoEmBlocos = blocks;
+  }
+  return bank;
+}
+
+try{state.all=normalizeDatabase(await loadQuestionData());renderHome();document.dispatchEvent(new Event('enade:ready'))}catch(err){app.innerHTML=`<section class="panel error-screen"><h1>Não foi possível abrir o banco de questões</h1><p>${esc(err.message)}. Inicie um servidor local conforme o README; navegadores bloqueiam JSON ao abrir o arquivo diretamente.</p></section>`;document.dispatchEvent(new Event('enade:load-error'));}

@@ -28,7 +28,7 @@ Também é possível publicar a pasta diretamente no GitHub Pages, Netlify, Verc
 
 ## Edição de 2026
 
-As 160 questões objetivas incluem 80 da aplicação regular, numeradas pelo Tipo 1, e 80 da segunda aplicação (Tipo 5). Os enunciados e os materiais de apoio são exibidos em recortes dos cadernos originais. A correção usa os gabaritos preliminares e indica a alternativa correta e a incorreta escolhida, sem comentários.
+As 160 questões objetivas incluem 80 da aplicação regular, numeradas pelo Tipo 1, e 80 da segunda aplicação (Tipo 5). Os enunciados, textos de apoio e referências bibliográficas são apresentados como texto selecionável, na ordem dos cadernos originais. A tabela é apresentada em HTML; imagens e gráficos mantêm a arte original. A correção usa os gabaritos preliminares e indica a alternativa correta e a incorreta escolhida, sem comentários.
 
 [Cadernos e gabaritos de 2026 no INEP](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/prova-nacional-docente/provas-e-gabaritos/2026)
 
@@ -68,7 +68,7 @@ Os arquivos principais ficam na raiz do repositório:
 - `quiz.js`: normalização, filtros e sorteio;
 - `stats.js`: favoritos, revisão e estatísticas locais;
 - `questoes.json`: banco importável;
-- `assets/provas-2026/`: recortes dos cadernos de 2026;
+- `assets/figuras-2026/`: imagens, gráficos e arquivos complementares com a transcrição dos enunciados de 2026;
 - demais arquivos `.jpg`/`.png`: imagens usadas pelas questões e logo.
 
 ## Privacidade e limpeza

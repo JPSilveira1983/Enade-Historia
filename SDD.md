@@ -12,7 +12,7 @@ O ENADE História é uma aplicação web estática voltada à preparação educa
 
 O banco contém 345 registros. Duas questões anuladas no gabarito oficial permanecem documentadas no JSON, mas são excluídas do sorteio das sessões.
 
-Para as questões de 2026, o campo `trechosOriginais` referencia os recortes do caderno e o texto extraído. O campo `gabaritoPreliminar` sinaliza a situação do gabarito. A correção assinala a alternativa correta e a incorreta escolhida, sem comentários.
+Para as questões de 2026, o campo `enunciadoEmBlocos` é carregado a partir de quatro arquivos JSON complementares e mantém em ordem os textos, referências, títulos, figuras e a tabela do caderno. Texto e referências são selecionáveis, e a tabela usa HTML semântico. O campo `gabaritoPreliminar` sinaliza a situação do gabarito. A correção assinala a alternativa correta e a incorreta escolhida, sem comentários.
 
 A aplicação não exige cadastro ou login, não possui finalidade comercial e não envia dados pessoais a servidores externos. Seu conteúdo pode ser publicado gratuitamente em serviços de hospedagem estática, como GitHub Pages.
 
