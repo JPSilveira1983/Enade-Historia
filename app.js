@@ -104,7 +104,7 @@ function renderHome(){
     </section>
     <section class="panel home-panel" aria-labelledby="session-title">
       <div class="home-panel-heading">
-        <h2 id="session-title">Personalize sua seção</h2>
+        <h2 id="session-title">Personalize sua sessão</h2>
         <p class="result-count" role="status"></p>
       </div>
       <div class="filters">
