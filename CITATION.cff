@@ -1,4 +1,4 @@
-cff-version: 1.3.0
+cff-version: 1.2.0
 message: "Se você utilizar este software, por favor cite-o conforme os metadados abaixo."
 type: software
 title: "ENADE História: simulador de questões do ENADE de História"
@@ -16,7 +16,6 @@ authors:
     affiliation: "Universidade Estadual de Goiás (UEG)"
     email: "joao.paulo@ueg.br"
     orcid: "https://orcid.org/0000-0003-0158-1735"
-    lattes: "https://busca-cv-lattes.cnpq.br/curriculo/5475013709683806"
 repository-code: "https://github.com/jpsilveira1983/Enade-Historia"
 url: "https://jpsilveira1983.github.io/Enade-Historia/"
 license: MIT
